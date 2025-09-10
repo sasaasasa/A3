@@ -1,0 +1,31 @@
+version: "3.8"
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ecom_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+  app:
+    build: .
+    image: ecom-backend
+    depends_on:
+      - mysql
+    ports:
+      - "4000:4000"
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=root
+      - DB_PASS=rootpassword
+      - DB_NAME=ecom_db
+      - DB_PORT=3306
+      - JWT_SECRET=your_jwt_secret_here
+    volumes:
+      - ./:/usr/src/app
+    command: npm run dev
+
+volumes:
+  mysql-data:
